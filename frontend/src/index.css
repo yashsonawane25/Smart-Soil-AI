@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Rubik:wght@300;400;500;600;700&family=Ubuntu+Mono:wght@400;700&display=swap');
+
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-border: #cfcfdb;
+  --color-border-dark: #362d59;
+  
+  --color-input: #ffffff;
+  --color-input-dark: #150f23;
+  
+  --color-background-light: #ffffff;
+  --color-background-dark: #1f1633; /* Sentry Midnight canvas */
+  
+  --color-card-light: #ffffff;
+  --color-card-dark: #150f23; /* Sentry Night */
+  
+  --color-primary: #150f23; /* Sentry primary action */
+  --color-primary-hover: #1f1633;
+  
+  --color-accent-lime: #c2ef4e; /* Sentry Signature Lime */
+  --color-accent-pink: #fa7faa; /* Sentry Pink */
+  --color-accent-violet: #6a5fc1; /* Sentry Violet */
+  --color-accent-violet-deep: #422082;
+  --color-accent-violet-mid: #79628c;
+}
+
+body {
+  font-family: 'Rubik', sans-serif;
+  background-color: #ffffff;
+  color: #1f1633;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+  background-color: #1f1633;
+  color: #ffffff;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Rubik', sans-serif;
+}
+
+/* Sentry-Inspired Glassmorphic Panels */
+.glass-panel {
+  background: #ffffff;
+  border: 1px solid #cfcfdb;
+  color: #1f1633;
+  box-shadow: rgba(0, 0, 0, 0.04) 0px 2px 8px 0px;
+  transition: background 0.3s ease, border 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dark .glass-panel {
+  background: #150f23;
+  border: 1px solid #362d59;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Sentry Primary Action Button (Polarity-Adaptive) */
+.btn-sentry-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Rubik', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 10px 18px;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+  background-color: #150f23;
+  color: #ffffff;
+  border: 1px solid #150f23;
+}
+
+.btn-sentry-primary:hover {
+  background-color: #1f1633;
+  border-color: #1f1633;
+}
+
+.btn-sentry-primary:active {
+  background-color: #efefef;
+  color: #1a1a1a;
+  border-color: #efefef;
+}
+
+/* In Dark Mode: Primary button is filled white with deep ink text */
+.dark .btn-sentry-primary {
+  background-color: #ffffff;
+  color: #1f1633;
+  border: 1px solid #ffffff;
+}
+
+.dark .btn-sentry-primary:hover {
+  background-color: #efefef;
+  border-color: #efefef;
+}
+
+.dark .btn-sentry-primary:active {
+  background-color: #f0f0f0;
+  color: #1a1a1a;
+  border-color: #f0f0f0;
+}
+
+/* Sentry Secondary / Ghost Button */
+.btn-sentry-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Rubik', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 10px 18px;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+  background-color: rgba(31, 22, 51, 0.05);
+  color: #1f1633;
+  border: 1px solid transparent;
+}
+
+.btn-sentry-ghost:hover {
+  background-color: rgba(31, 22, 51, 0.08);
+}
+
+.dark .btn-sentry-ghost {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.dark .btn-sentry-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Sentry Signature Lime Keyword Chip */
+.chip-lime-highlight {
+  background-color: #c2ef4e;
+  color: #150f23;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(31, 22, 51, 0.15);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Input Boxes */
+input {
+  background-color: #ffffff;
+  color: #1f1633;
+  border: 1px solid #cfcfdb;
+  border-radius: 6px;
+  padding: 8px 12px;
+  transition: all 0.15s ease-in-out;
+}
+
+input:focus {
+  outline: none;
+  border-color: #6a5fc1;
+  box-shadow: 0 0 0 3px rgba(157, 193, 245, 0.5);
+}
+
+.dark input {
+  background-color: #150f23;
+  color: #ffffff;
+  border: 1px solid #362d59;
+}
+
+.dark input:focus {
+  border-color: #c2ef4e;
+  box-shadow: 0 0 0 3px rgba(194, 239, 78, 0.25);
+}
+
+/* Special Dropdown Selection Styles based on Sentry Select guidelines */
+select {
+  background-color: #ffffff;
+  color: #1f1633;
+  border: 1px solid #cfcfdb;
+  border-radius: 6px;
+  padding: 8px 12px;
+  transition: all 0.15s ease-in-out;
+}
+
+select:focus {
+  outline: none;
+  border-color: #6a5fc1;
+  box-shadow: 0 0 0 3px rgba(157, 193, 245, 0.5);
+}
+
+.dark select {
+  background-color: #422082; /* Deep Sentry Violet Dropdown */
+  color: #ffffff;
+  border: 1px solid #6a5fc1;
+}
+
+.dark select:focus {
+  border-color: #c2ef4e;
+  box-shadow: 0 0 0 3px rgba(194, 239, 78, 0.25);
+}
+
+/* Keyframe animations for real-time sensor updates */
+@keyframes pulse-lime {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: .6;
+    transform: scale(1.15);
+  }
+}
+
+.pulse-green {
+  animation: pulse-lime 2s infinite ease-in-out;
+}
+
+/* Subtle sticker float hover effects */
+@keyframes sticker-hover {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+.sticker-float {
+  animation: sticker-hover 6s infinite ease-in-out;
+}
+
+/* Sentry Starfield / Console Grid Mesh */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(31, 22, 51, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 22, 51, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .grid-bg {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+/* Sentry background twinkling starfield */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.85; }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--twinkle-duration, 4s) infinite ease-in-out;
+}
+
+/* Sentry background ambient color drift */
+@keyframes drift-one {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -80px) scale(1.1); }
+  66% { transform: translate(-30px, 40px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes drift-two {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-60px, 40px) scale(0.95); }
+  66% { transform: translate(50px, -60px) scale(1.08); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-drift-1 {
+  animation: drift-one 25s infinite ease-in-out;
+}
+
+.animate-drift-2 {
+  animation: drift-two 30s infinite ease-in-out;
+}
