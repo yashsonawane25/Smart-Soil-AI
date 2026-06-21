@@ -1,6 +1,6 @@
 # Smart Soil AI - Production AgriTech SaaS Platform
 
-Smart Soil AI is a production-ready, type-safe agricultural dashboard and advisory system. It utilizes Random Forest machine learning models to recommend suitable crops and prescribe fertilizer treatments while managing real-time IoT gateway node telemetry and alert levels.
+**Smart Soil AI** is a production-ready, type-safe agricultural advisory dashboard and telemetry system. Built on **Sentry's design system**, the platform utilizes Random Forest machine learning models to recommend suitable crops and prescribe fertilizer treatments while managing real-time IoT gateway node telemetry over WebSockets.
 
 ---
 
@@ -10,138 +10,99 @@ Smart Soil AI is a production-ready, type-safe agricultural dashboard and adviso
 .
 ├── backend/                  # FastAPI Python backend
 │   ├── app/
-│   │   ├── api/              # API controllers (auth, devices, telemetry, alerts)
-│   │   ├── core/             # Configuration, Database connection, Security
+│   │   ├── api/              # API routes (auth, devices, telemetry, alerts)
+│   │   ├── core/             # DB configuration, JWT security, middleware
 │   │   ├── models/           # SQLAlchemy DB Models
-│   │   ├── schemas/          # Pydantic Schemas
-│   │   ├── repositories/     # Repository layer
-│   │   ├── services/         # Business Logic, Inference wrappers, Rules
-│   │   └── websocket/        # Real-time WebSocket connection manager
-│   ├── tests/                # Unit and API integration tests
-│   ├── Dockerfile            # Container build specification
-│   ├── requirements.txt      # Python dependencies
-│   └── main.py               # Server entrypoint
+│   │   ├── schemas/          # Pydantic validation schemas
+│   │   ├── repositories/     # Database CRUD Repositories
+│   │   ├── services/         # ML models inference, Agronomic rules
+│   │   └── websocket/        # Real-time WebSocket handlers
+│   ├── tests/                # Unit testing suite
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── main.py               # Uvicorn startup entrypoint
 ├── frontend/                 # React + Vite + Tailwind CSS Frontend
 │   ├── src/
-│   │   ├── components/       # UI Widgets, Gauges, Skeletons
-│   │   ├── pages/            # Dashboard, Alerts, Recommendations, login, devices
+│   │   ├── components/       # BackgroundParticles, custom SVG stickers, divider
+│   │   ├── pages/            # Dashboard, Recommendations, Devices, Login
 │   │   ├── context/          # Auth context, WebSocket context
-│   │   ├── hooks/            # Axios API wrappers
-│   │   └── lib/              # Styling utils
-│   ├── tailwind.config.js    # Tailwind configuration
-│   ├── postcss.config.js     # PostCSS configuration
-│   ├── nginx.conf            # Single-Page App static server config
-│   ├── Dockerfile            # Multi-stage production container build
-│   └── package.json          # Node dependencies
-├── firmware/                 # ESP32 C++ Arduino Firmware Code
+│   │   └── index.css         # Tailwind v4 class-based dark mode theme
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   └── package.json
+├── firmware/                 # ESP32 Telemetry Firmware C++ Code
 │   └── esp32_telemetry/
-│       └── esp32_telemetry.ino
-├── init.sql                  # PostgreSQL DB Schema setup and defaults seeding
+├── init.sql                  # PostgreSQL DB Schema setup (for Docker)
+├── smartsoil.db              # SQLite Database (for zero-config local running)
+├── INSTRUCTIONS.md           # Visual features & UI toggle instructions
+├── SETUP_AND_RUN.md          # Zero-setup quick start guide for beginners
+├── design.md                 # Sentry Design system specifications
 ├── docker-compose.yml        # Docker orchestration stack
-├── .env.example              # Config template
 └── README.md                 # Project guide (this file)
 ```
 
 ---
 
-## Core Technologies
-1. **Backend**: FastAPI, SQLAlchemy (PostgreSQL driver with asyncpg), PyJWT, Bcrypt, SlowAPI, Joblib, Scikit-Learn.
-2. **Frontend**: React (Vite), Tailwind CSS, Recharts, Framer Motion, Axios, Lucide Icons.
-3. **Database**: PostgreSQL (UUID identifier standard, soft-deletes, triggers).
-4. **DevOps**: Docker Compose, multi-stage Node builds, Nginx routing reverse-proxy.
+## Core Features & Tech Stack
+
+1. **Sentry Developer-Tools Aesthetic:** Moody dark violet midnight canvas (`#1f1633`), night cards (`#150f23`), custom display typography, and popping **Electric Lime** (`#c2ef4e`) keyword accent chips.
+2. **Ambient Particle Canvas:** Drifting soft ambient blurred spots (violet, pink, lime) and twinkling star pinpricks in the background, designed with color-balance scaling to render beautifully on both light and dark themes.
+3. **Mascot Stickers:** Custom vector SVG stickers (`SoilMonsterSticker`, `SproutAstronautSticker`, `HydrationConeSticker`) and squiggle dividers integrated at container boundaries for an illustrative visual touch.
+4. **Machine Learning Inference:**
+   * **Crop recommendations:** Predicts matching crops with confidence scores using `crop_model.pkl`.
+   * **Fertilizer plans:** Suggests exact treatment prescriptions and methods using `soil_model.pkl` with custom crop category mapping.
+5. **Rules & Alarms Engine:** Calculates Soil Health Scores (0-100), checks thresholds to generate database alarms, and computes exact watering schedules.
+6. **Authentication & WebSockets:** Bcrypt JWT authorization with Farmer/Agronomist roles and real-time WebSocket broadcasting for live dashboard charts.
 
 ---
 
-## Quick Start (Docker Compose)
+## Running the Application Locally (Zero-Config)
 
-The easiest way to run the entire system is through Docker Compose:
+You do not need to install Postgres or configure Docker. The platform runs locally using a portable SQLite database:
 
-1. Copy `.env.example` to `.env` and configure appropriate secrets.
-2. Run the compose build command:
+### 1. Prerequisites
+Ensure you have **Python 3.10+** and **Node.js 18+** installed.
+
+### 2. Set Up the Backend (Port 8000)
+Navigate to the root directory, install dependencies, and start the Uvicorn server:
+```powershell
+pip install -r backend/requirements.txt
+
+# Run server with path variables
+$env:PYTHONPATH="."
+$env:PYTHONIOENCODING="utf-8"
+python backend/main.py
+```
+* The server will run at `http://127.0.0.1:8000`.
+* The SQLite database generates and seeds automatically.
+
+### 3. Set Up the Frontend (Port 3000)
+Navigate to the `frontend/` directory, install packages, and start Vite:
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+* Open your browser to `http://localhost:3000/`.
+* Log in using default credentials:
+  * **Email:** `farmer@smartsoil.ai`
+  * **Password:** `password123`
+
+---
+
+## Running via Docker Compose
+For containerized deployments using PostgreSQL:
+1. Copy `.env.example` to `.env`.
+2. Start the stack:
    ```bash
    docker compose up --build
    ```
-3. Open `http://localhost` (port 80) in your browser to view the frontend dashboard.
-4. Open `http://localhost:8000/api/docs` to view the Swagger API documentation.
+3. Open `http://localhost` (port 80) in your browser.
 
 ---
 
-## Local Development Setup
+## Documentation Guides
 
-To run services locally for hot-reload development:
-
-### 1. Database
-Launch PostgreSQL on port `5432` and execute `init.sql` to construct tables and seed default users.
-
-### 2. Backend
-1. Navigate to backend: `cd backend`
-2. Create and activate a python virtual environment:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Run the API server:
-   ```bash
-   python main.py
-   ```
-   The API will listen at `http://127.0.0.1:8000`.
-
-### 3. Frontend
-1. Navigate to frontend: `cd frontend`
-2. Install npm modules:
-   ```bash
-   npm install
-   ```
-3. Run Vite server:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000` (proxies `/api` calls automatically to port 8000).
-
----
-
-## API Documentation
-
-### 1. Authentication (`/api/auth`)
-*   `POST /auth/register`: Create a new User account.
-*   `POST /auth/login`: Authenticate and receive JWT tokens.
-*   `POST /auth/refresh`: Refresh access tokens.
-*   `GET /auth/me`: Fetch authenticated user profile details.
-
-### 2. IoT Telemetry (`/api/telemetry`)
-*   `POST /telemetry/`: Post sensor data from gateway nodes (requires Header `Authorization: Bearer <deviceToken>`).
-
-### 3. Gateway Nodes (`/api/devices`)
-*   `GET /devices/`: List gateways.
-*   `POST /devices/`: Register a new device and receive an API secret token.
-*   `DELETE /devices/{id}`: Soft delete device.
-
-### 4. Alert Notifications (`/api/alerts`)
-*   `GET /alerts/`: View list of alerts (filters by status, severity, device_id).
-*   `POST /alerts/{id}/resolve`: Resolve an active alert.
-
-### 5. Recommendations (`/api/recommendations`)
-*   `POST /recommendations/calculate`: Rundynamic recommendations (what-if scenarios).
-*   `GET /recommendations/recent`: List historical database logs.
-
----
-
-## ESP32 Telemetry Gateway Guide
-
-### 1. Hardware Connections
-- **Soil Moisture Sensor**: Signal -> `GPIO 34` (analog input).
-- **pH Sensor**: Signal -> `GPIO 35` (analog input).
-- **DHT22 (Temp/Humidity)**: Signal -> `GPIO 32` (or mapped simulation).
-
-### 2. Compilation and Flashing
-1. Install Arduino IDE.
-2. In Board Manager, install `esp32` by Espressif Systems.
-3. Install dependencies: `ArduinoJson` (by Benoit Blanchon).
-4. Open `firmware/esp32_telemetry/esp32_telemetry.ino`.
-5. Edit `ssid` and `password` variables to match your local WiFi network.
-6. Compile and upload to your ESP32 board.
-7. Monitor readings through the Serial Plotter on `115200` baud.
+For more information, refer to:
+*   [SETUP_AND_RUN.md](file:///SETUP_AND_RUN.md) - A step-by-step setup guide for beginners.
+*   [INSTRUCTIONS.md](file:///INSTRUCTIONS.md) - Detailed guide on how to test the dashboard, toggles, crop simulations, and gateway key registrations.
